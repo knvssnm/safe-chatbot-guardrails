@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading compact">
+  <h1>Safety Decision Logs</h1>
+  <p>Logs are stored in memory only for this POC and will reset when the app restarts.</p>
+</section>
+
+<section class="panel">
+  <div class="table-wrap">
+    <table class="logs-table">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Blocked</th>
+          <th>Stage</th>
+          <th>Reason</th>
+          <th>Input preview</th>
+          <th>Response preview</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.timestamp }}</td>
+          <td>
+            <span class="badge {{ 'failed' if log.blocked else 'passed' }}">
+              {{ 'Yes' if log.blocked else 'No' }}
+            </span>
+          </td>
+          <td>{{ log.stage }}</td>
+          <td>{{ log.reason }}</td>
+          <td>{{ log.user_input }}</td>
+          <td>{{ log.response_preview }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="empty-state">No safety decisions have been logged yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
